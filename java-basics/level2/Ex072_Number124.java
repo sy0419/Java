@@ -110,7 +110,7 @@ public class Ex072_Number124 {
                     // 다음 자릿수를 계산하기 위해 몫을 사용한다. # Use the quotient to calculate the next digit.
                     n = n / 3;
                 }
-            }
+            } 
         }
 
         // 낮은 자릿수부터 저장된 결과를 뒤집어 문자열로 반환한다. # Reverse the digits stored from the lowest place and return the result as a string.
