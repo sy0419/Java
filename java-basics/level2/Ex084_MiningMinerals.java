@@ -110,11 +110,14 @@ public class Ex084_MiningMinerals {
         // 총 피로도를 저장합니다. # Store the total fatigue.
         int totalFatigue = 0;
 
+        // 사용할 수 있는 곡괭이의 총 개수를 계산합니다. # Calculate the total number of available pickaxes.
+        int maxPicks = picks[0] + picks[1] + picks[2];
+
         // 광물 그룹별 곡괭이 피로도를 저장합니다. # Store pickaxe fatigue for each mineral group.
         List<int[]> fatigueList = new ArrayList<>();
 
-        // 광물을 5개씩 나누어 그룹을 만듭니다. # Divide minerals into groups of five.
-        for (int i = 0; i < minerals.length; i += 5) {
+        // 곡괭이 개수로 채굴할 수 있는 범위까지만 광물을 5개씩 그룹화합니다. # Group minerals into sets of five within the available pickaxe capacity.
+        for (int i = 0; i < Math.min(minerals.length, maxPicks * 5); i += 5) {
             int diamondFatigue = 0;
             int ironFatigue = 0;
             int stoneFatigue = 0;
